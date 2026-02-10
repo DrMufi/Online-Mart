@@ -1,0 +1,31 @@
+import { Repository, DataSource } from 'typeorm';
+import { Sale, SaleStatus } from './entities/sale.entity';
+import { SaleItem } from './entities/sale-item.entity';
+import { Inventory } from '../inventory/entities/inventory.entity';
+import { CreateSaleDto } from './dto/create-sale.dto';
+import { RefundSaleDto } from './dto/refund-sale.dto';
+import { ProductsService } from '../products/products.service';
+import { InventoryService } from '../inventory/inventory.service';
+import { UserActivityService } from '../users/user-activity.service';
+export declare class SalesService {
+    private readonly salesRepository;
+    private readonly saleItemsRepository;
+    private readonly inventoryRepository;
+    private readonly dataSource;
+    private readonly productsService;
+    private readonly inventoryService;
+    private readonly userActivityService;
+    constructor(salesRepository: Repository<Sale>, saleItemsRepository: Repository<SaleItem>, inventoryRepository: Repository<Inventory>, dataSource: DataSource, productsService: ProductsService, inventoryService: InventoryService, userActivityService: UserActivityService);
+    create(createSaleDto: CreateSaleDto, userId: string): Promise<Sale>;
+    createOfflineSale(createSaleDto: CreateSaleDto, userId: string, offlineId: string): Promise<Sale>;
+    findAll(startDate?: Date, endDate?: Date, counterId?: string, status?: SaleStatus): Promise<Sale[]>;
+    findById(id: string): Promise<Sale | null>;
+    findByInvoice(invoiceNumber: string): Promise<Sale | null>;
+    findByOfflineId(offlineId: string): Promise<Sale | null>;
+    refund(saleId: string, refundDto: RefundSaleDto, userId: string): Promise<Sale>;
+    getPendingSyncSales(): Promise<Sale[]>;
+    markAsSynced(saleId: string): Promise<void>;
+    getTodaySales(userId?: string): Promise<any>;
+    cleanupOldReceipts(daysOld?: number): Promise<number>;
+    private generateInvoiceNumber;
+}
